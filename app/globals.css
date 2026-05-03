@@ -2,26 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #FFFFF0;
+    --text: #0a0a0a;
+    --border: #0a0a0a;
+    --shadow: #0a0a0a;
+  }
+
+  .dark {
+    --bg: #0a0a0a;
+    --text: #ffffff;
+    --border: #ffffff;
+    --shadow: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #FFE500 transparent;
+  }
+
+  html::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background-color: #FFE500;
+    border-radius: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    cursor: none;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      cursor: auto;
+    }
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .dot-pattern {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .grid-pattern {
+    background-image: linear-gradient(currentColor 1px, transparent 1px),
+      linear-gradient(to right, currentColor 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .brutal-border {
+    @apply border-3 border-black dark:border-white;
+  }
+
+  .brutal-shadow {
+    @apply shadow-brutal dark:shadow-brutal-white;
+  }
+
+  .brutal-hover {
+    @apply transition-all duration-150 hover:-translate-x-1 hover:-translate-y-1;
+  }
+
+  .brutal-hover:hover {
+    @apply shadow-brutal-lg dark:shadow-brutal-lg-white;
+  }
+
+  .section-padding {
+    @apply px-4 md:px-8 lg:px-16 py-20 md:py-28;
   }
 }
